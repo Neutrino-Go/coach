@@ -1,6 +1,7 @@
 {
- "name": "随身私教 · Pocket Coach",
+ "name": "Pocket Coach",
  "short_name": "Pocket Coach",
+ "description": "随身私教",
  "lang": "zh-CN",
  "start_url": "./",
  "scope": "./",

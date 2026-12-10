@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>随身私教 · Pocket Coach</title>
+<title>Pocket Coach</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#120f19">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
 @font-face{font-family:"Big Shoulders Display";font-weight:700;font-display:swap;src:url(fonts/bsd-700.woff2) format("woff2")}
 @font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(fonts/bsd-900.woff2) format("woff2")}
 </style>
-<script>window.PT_OFFLINE=1;if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<script>window.PT_OFFLINE=1;window.PT_BUILD='1210-0411';if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <style>
 /* VOICE everyday: a coach used mid-set in a gym, sweaty hands, phone propped on a bench
    IDEA a stage: the figure stands in one beam of light, everything else stays dark
@@ -1311,7 +1311,8 @@ if(!snap.metadata.fromCache&&!sent){sent=true;for(const t of push)saveTest(t)}if
 function paintSync(){const el=$('#sync');if(el)el.textContent=syncText()}
 const OFF=!!window.PT_OFFLINE,ALONE=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));let offReady=false;
 if(OFF&&navigator.serviceWorker)navigator.serviceWorker.ready.then(()=>{offReady=true;paintSync()}).catch(()=>{});
-const syncText=()=>OFF?(offReady?'离线版 · 已存到手机，断网也能打开 · 记录只在这台手机上':'离线版 · 记录只在这台手机上'):({loading:'正在连接云端记录…',slow:'暂时连不上云端，记录先存在这台手机上',ok:'训练记录已同步到云端，只有你能看到',cache:'正在同步…',local:'记录存在这台手机上（云端不可用）'}[store]||'');
+const VER=window.PT_BUILD?' '+window.PT_BUILD:'';
+const syncText=()=>OFF?(offReady?`离线版${VER} · 已存到手机，断网也能打开 · 记录只在这台手机上`:`离线版${VER} · 记录只在这台手机上`):({loading:'正在连接云端记录…',slow:'暂时连不上云端，记录先存在这台手机上',ok:'训练记录已同步到云端，只有你能看到',cache:'正在同步…',local:'记录存在这台手机上（云端不可用）'}[store]||'');
 /* ---------- audio ---------- */
 let AC=null,wake=null;
 function unlock(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}try{const ss=window.speechSynthesis;if(ss&&!unlock.done){ss.speak(new SpeechSynthesisUtterance(''));unlock.done=1}}catch(e){}try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>{wake=w}).catch(()=>{})}catch(e){}}
