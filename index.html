@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>私教训练</title>
+<title>随身私教 · Pocket Coach</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#120f19">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="私教训练">
+<meta name="apple-mobile-web-app-title" content="随身私教">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -1571,7 +1571,7 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 dev.addEventListener('click',e=>{const t=e.target;let b;
 if(b=t.closest('[data-close]')){closeSheet();return}
 if(b=t.closest('[data-go]')){S.quick=null;if(b.dataset.go==='preview')S.from='today';if(b.closest('.tabbar')&&b.dataset.go==='cal'&&S.screen!=='cal'){S.csel=null;S.cmon=null}go(b.dataset.go);return}
-if(b=t.closest('[data-export]')){const txt=JSON.stringify({app:'私教训练',exportedAt:new Date().toISOString(),sessions:SESS.filter(r=>r.status!=='active').map(r=>{const c=Object.assign({},r);c.sets=(r.sets||[]).length;if(r.w&&PLANS[r.day]){const ids=PLANS[r.day].flatMap(x=>x.ids);c.w={};for(const id of ids)if(r.w[id]!=null)c.w[id]=r.w[id]}delete c.done;delete c.step;return c}),tests:tList()});
+if(b=t.closest('[data-export]')){const txt=JSON.stringify({app:'随身私教 · Pocket Coach',exportedAt:new Date().toISOString(),sessions:SESS.filter(r=>r.status!=='active').map(r=>{const c=Object.assign({},r);c.sets=(r.sets||[]).length;if(r.w&&PLANS[r.day]){const ids=PLANS[r.day].flatMap(x=>x.ids);c.w={};for(const id of ids)if(r.w[id]!=null)c.w[id]=r.w[id]}delete c.done;delete c.step;return c}),tests:tList()});
 const done=()=>toast('已复制，去对话里粘贴发给教练'),fb=()=>{try{const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,txt.length);const ok=document.execCommand('copy');ta.remove();ok?done():toast('复制失败，请截图记录页发给教练')}catch(e){toast('复制失败，请截图记录页发给教练')}};
 try{navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt).then(done,fb):fb()}catch(e){fb()}return}
 if(b=t.closest('[data-tnew]')){S.te={id:null,date:iso(new Date()),values:{}};go('testedit');return}
