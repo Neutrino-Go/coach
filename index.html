@@ -17,7 +17,7 @@
 @font-face{font-family:"Big Shoulders Display";font-weight:700;font-display:swap;src:url(fonts/bsd-700.woff2) format("woff2")}
 @font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(fonts/bsd-900.woff2) format("woff2")}
 </style>
-<script>window.PT_OFFLINE=1;window.PT_BUILD='1210-0411';if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<script>window.PT_OFFLINE=1;window.PT_BUILD='1211-1038';if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 <style>
 /* VOICE everyday: a coach used mid-set in a gym, sweaty hands, phone propped on a bench
    IDEA a stage: the figure stands in one beam of light, everything else stays dark
@@ -428,6 +428,33 @@ body.v3 .d-hint{display:none}
 .te-btns{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:18px}
 .te-btns .save{margin-top:0;height:48px;font-size:16px}
 .te-del{display:block;width:100%;margin-top:14px;padding:10px;font-size:14px;color:var(--danger);text-align:center}
+/* phone on its side: the app uses the full width; the player puts the figure on the left and the read-out and buttons on the right */
+@media (orientation:landscape) and (max-height:520px){
+:root{--top:calc(env(safe-area-inset-top,0px) + 10px);--sl:max(16px,env(safe-area-inset-left,0px));--sr:max(16px,env(safe-area-inset-right,0px))}
+#dev{max-width:none}
+.pad{max-width:720px;margin-left:auto;margin-right:auto}
+.tabbar{padding-left:var(--sl);padding-right:var(--sr)}
+.pl{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"stage top" "stage read" "stage ctl" "stage foot";column-gap:14px;padding:10px var(--sr) calc(var(--bot) + 8px) var(--sl)}
+.pl-top{grid-area:top}
+.pl-stage{grid-area:stage;margin:0;min-height:0;border-radius:18px;overflow:hidden}
+.pl-stage .vsw{left:10px;top:10px}
+.pl-read{grid-area:read;min-height:0;overflow:hidden}
+.pl-ctl{grid-area:ctl;margin-top:4px}
+.pl-handle{grid-area:foot;justify-self:start;align-self:end;display:flex;align-items:center;gap:8px;height:34px;padding:0;margin-top:8px}
+.pl-handle span{width:22px;height:4px}
+.pl-stop{grid-area:foot;justify-self:end;align-self:end;height:34px;margin-top:8px}
+.cnt{font-size:min(104px,25vh)}
+.bigt{font-size:min(120px,30vh)}
+.ov-c{font-size:min(110px,28vh)}
+.ov-n{font-size:24px}
+.cb{height:48px}
+.wt{margin-top:4px}
+.wt button{width:38px;height:38px}
+.pl-sheet{padding-left:calc(var(--sl) - 16px);padding-right:calc(var(--sr) - 16px)}
+}
+/* iPhone home-screen app: iOS lays the page out shorter than the screen by the status-bar height, which leaves a dead band at the bottom; when that is measured, size the app to the real screen */
+html.alone,html.alone body{height:var(--full)}
+html.alone #dev{height:var(--full)}
 @media (prefers-reduced-motion:reduce){.scr-in,.cnt.pulse,.slide.nudge .slide-k{animation:none!important}}
 </style>
 </head>
@@ -1309,6 +1336,10 @@ let sent=false;try{db.collection('tests').orderBy('date','asc').limit(200).onSna
 TESTS=remote.map(r=>{const l=loc.get(r.id);if(l&&(l.updatedAt||0)>(r.updatedAt||0)){push.push(l);return l}return r}).concat(TESTS.filter(r=>!ids.has(r.id))).sort(byDate);LS.set('tests',TESTS);
 if(!snap.metadata.fromCache&&!sent){sent=true;for(const t of push)saveTest(t)}if(S.screen==='test'||S.screen==='plan')render(false)},()=>{})}catch(e){}}
 function paintSync(){const el=$('#sync');if(el)el.textContent=syncText()}
+function fitAlone(){const de=document.documentElement;if(!navigator.standalone||!/iPhone|iPod/.test(navigator.userAgent))return;de.classList.remove('alone');
+const land=window.matchMedia('(orientation:landscape)').matches,full=land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),h=document.getElementById('dev').getBoundingClientRect().height,gap=full-h;
+if(gap>1&&gap<130){de.style.setProperty('--full',full+'px');de.classList.add('alone')}}
+fitAlone();addEventListener('resize',fitAlone);addEventListener('orientationchange',()=>setTimeout(fitAlone,350));addEventListener('focusout',()=>setTimeout(()=>{if(navigator.standalone){window.scrollTo(0,0);fitAlone()}},80));
 const OFF=!!window.PT_OFFLINE,ALONE=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));let offReady=false;
 if(OFF&&navigator.serviceWorker)navigator.serviceWorker.ready.then(()=>{offReady=true;paintSync()}).catch(()=>{});
 const VER=window.PT_BUILD?' '+window.PT_BUILD:'';
